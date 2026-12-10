@@ -1,4 +1,7 @@
-FROM node:18-alpine
+FROM node:18-slim
+
+# Install system dependencies for Prisma Compatibility
+RUN apt-get update -y && apt-get install -y openssl ca-certificates
 
 # Set working directory
 WORKDIR /usr/src/app
@@ -21,4 +24,4 @@ RUN npm run build
 EXPOSE 3000
 
 # Start command
-CMD ["npm", "start"]
+CMD ["sh", "-c", "npx prisma db push && npx prisma db seed && npm start"]
